@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    .tree-wrap {
+        position: relative;
+        width: 450px;
+        max-width: 100%;
+        margin: 20px auto;
+    }
+
+    .tree-wrap img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+    }
+
+    .tree-wrap .tree {
+        position: relative;
+        display: block;
+    }
+
+    form, h1 {
+        text-align: center;
+    }
+
+    label {
+        margin: 0 8px;
+    }
+</style>
+
+<h1>Xmas Tree</h1>
+<form method="POST">
+    <label>
+        <input type="checkbox" name="svíčky" {% if dekorace.svicky %}checked{% endif %}>
+        Svíčky
+    </label>
+    <label>
+        <input type="checkbox" name="koule" {% if dekorace.koule %}checked{% endif %}>
+        Koule
+    </label>
+    <label>
+        <input type="checkbox" name="řetěz" {% if dekorace.retezy %}checked{% endif %}>
+        Řetěz
+    </label>
+    <button type="submit">ozdobit stromeček</button>
+</form>
+
+<div class="tree-wrap">
+    <img class="tree"
+         src="https://raw.githubusercontent.com/pomy-skola/ulohy/main/assets/xms/images/tree.jpg"
+         alt="Vánoční stromeček">
+
+    {% if dekorace.svicky %}
+        <img src="https://raw.githubusercontent.com/pomy-skola/ulohy/main/assets/xms/images/candles.png"
+             alt="Svíčky">
+    {% endif %}
+
+    {% if dekorace.koule %}
+        <img src="https://raw.githubusercontent.com/pomy-skola/ulohy/main/assets/xms/images/balls.png"
+             alt="Koule">
+    {% endif %}
+
+    {% if dekorace.retezy %}
+        <img src="https://raw.githubusercontent.com/pomy-skola/ulohy/main/assets/xms/images/chain.png"
+             alt="Řetěz">
+    {% endif %}
+</div>
+{% endblock %}
